@@ -1,0 +1,59 @@
+# --- Secrets & machine-local configs ---
+.env
+.env.*
+!.env.example
+hardware.json
+editor_config.json
+
+# --- Video projects: footage, edits, renders, local audio assets ---
+projects/*
+!projects/.gitkeep
+!projects/_assets
+projects/_assets/*
+!projects/_assets/music
+projects/_assets/music/*
+!projects/_assets/music/.gitkeep
+!projects/_assets/sfx
+projects/_assets/sfx/*
+!projects/_assets/sfx/.gitkeep
+
+# --- Dependencies / environments ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Build output ---
+remotion/out/
+remotion/dist/
+
+# --- Media: never commit renders, recordings, or user audio/images ---
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.heic
+*.psd
+
+# --- Small static test & template assets needed by the engine ---
+!pipeline/tools/cursors/*.png
+!pipeline/tests/voice/*.flac
+
+# --- OS / editor junk ---
+.DS_Store
+*.log
