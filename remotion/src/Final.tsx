@@ -120,7 +120,7 @@ export const Final: React.FC<FinalProps> = (props) => {
   const hasChapterSfx = Boolean(sfxLib[chapterSfx]) && !props.silent;
   const music = props.music ?? props.plan?.music;
   const { fps, durationInFrames } = useVideoConfig();
-  const sfxBase = props.plan?.sfxVolume ?? 0.025;
+  const sfxBase = props.plan?.sfxVolume ?? 0.0155;
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>

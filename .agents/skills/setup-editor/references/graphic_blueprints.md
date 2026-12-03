@@ -32,12 +32,15 @@ Follow these rules whenever creating or iterating on custom motion components in
 
 ## 2. Non-Negotiable Typography & Layout Rules
 
-1. **Zero accidental line-wrap or overflow:** Always size dynamic titles with `fitLine(text, desiredSize, maxWidth)` from `../primitives`:
-   ```tsx
-   const fitted = fitLine(title, 84, 760);
-   // returns { size, breakAtWord, estWidth, estHeight }
-   ```
-   so user copy of varying lengths never clips or creates 1-word orphan wraps.
+1. **Zero accidental line-wrap, cropped screenshots, or tiny mobile text:**
+   - Always size dynamic titles with `fitLine(text, desiredSize, maxWidth)` from `../primitives`:
+     ```tsx
+     const fitted = fitLine(title, 84, 760);
+     // returns { size, breakAtWord, estWidth, estHeight }
+     ```
+     so user copy of varying lengths never clips or creates 1-word orphan wraps.
+   - **Never use `objectFit: "cover"` on real screenshots or screen clips** inside windows, phones, or cards (it trims sides or top headers); size the container to the asset's own aspect ratio or use `objectFit: "contain"` / `width: "100%", height: "auto"`.
+   - **Phone-legible type:** Half of viewers watch on mobile — check full-frame scenes at `1.0` scale and keep labels/body text bold enough to read on a phone screen without squinting.
 2. **Minimum readable type sizes (`1920x1080`):**
    - Eyebrow / tag: `>= 20 px` (`fontWeight: 700`, uppercase tracking `0.12em`–`0.20em`)
    - Body / list item / node subtitle: `>= 26 px`
@@ -67,7 +70,7 @@ Never guess how a component looks from JSX alone — render and inspect real fra
      ../projects/example/work/stills 0.75 8:p1_enter 35:p1_mid 65:p1_settled
    ```
    *(Or render in context on `Main` with `'{"project":"example","proxy":true}'`!)*
-3. **Inspect every PNG with `read_file`:**
-   Check contrast, padding, alignment, text wrap, badge positioning, and `<SpeakerPip>` clearance **before** showing stills to the user!
+3. **Inspect every PNG with `read_file` (including first & last frames):**
+   Sample **first (entry), mid-build, settled, and last (exit)** frames — not just settled beats — to verify no window/phone hangs off-panel during transitions, no SVG `<linearGradient>` fails on a zero-height horizontal/vertical line (use `gradientUnits="userSpaceOnUse"`), and `<SpeakerPip>` stays clear of diagram content **before** showing stills to the user!
 4. **Show inline in Antigravity:**
    Copy preview PNGs/MP4s into `<Artifact Directory Path>/` and embed them in a visual Markdown artifact (using ````carousel slides for Variation A vs Variation B comparisons or entrance -> mid -> settled progressions) so the user can react immediately.

@@ -127,7 +127,7 @@ export const SfxTrack: React.FC<{
   offsetFrames?: (f: number) => number;
 }> = ({ plan, sfxLib, offsetFrames }) => {
   const { fps } = useVideoConfig();
-  const base = plan.sfxVolume ?? 0.025;
+  const base = plan.sfxVolume ?? 0.0155;
   const events = plan.items.flatMap((it) => it.sfx ?? []);
   return (
     <>

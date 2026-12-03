@@ -38,6 +38,8 @@ export type Layout = {
   punchIn: number;
   headZooms?: { from: number; to: number; scale: number; note?: string }[];
   images?: { from: number; to: number; src: string; note?: string; push?: { x: number; y: number; scale: number } }[];
+  /** Action-following screen camera shots (`screencam.py`): visible-window rects `{from, to, x, y, w, h}` */
+  cam?: CamShot[];
   zooms?: {
     from: number;
     to: number;
@@ -91,6 +93,41 @@ const faceAt = (layout: Layout, t: number) => {
     }
   }
   return k[k.length - 1].x;
+};
+
+export type CamShot = { from: number; to: number; x: number; y: number; w: number; h: number; note?: string };
+type CamState = { cx: number; cy: number; s: number };
+const CAM_EASE = 0.75;
+const CAM_LINK = 1.6;
+const CAM_MAX = 2.4;
+const CAM_ID: CamState = { cx: 0.5, cy: 0.5, s: 1 };
+const camTarget = (c: CamShot): CamState => ({
+  cx: c.x + c.w / 2,
+  cy: c.y + c.h / 2,
+  s: Math.min(CAM_MAX, Math.max(1, 0.94 / Math.max(c.w, c.h))),
+});
+const camEase = (k: number) => Easing.bezier(0.65, 0, 0.35, 1)(Math.min(1, Math.max(0, k)));
+const camLerp = (a: CamState, b: CamState, k: number): CamState => ({
+  cx: a.cx + (b.cx - a.cx) * k,
+  cy: a.cy + (b.cy - a.cy) * k,
+  s: a.s * Math.pow(b.s / a.s, k),
+});
+
+/** Eases into each `layout.cam` shot, pans directly between shots `< CAM_LINK` s apart, and eases back out. */
+export const camAt = (t: number, cams?: CamShot[]): CamState => {
+  if (!cams?.length) return CAM_ID;
+  for (let i = 0; i < cams.length; i++) {
+    const c = cams[i];
+    const T = camTarget(c);
+    const prev = i > 0 && c.from - cams[i - 1].to < CAM_LINK ? camTarget(cams[i - 1]) : CAM_ID;
+    if (t >= c.from && t < c.to) return camLerp(prev, T, camEase((t - c.from) / CAM_EASE));
+    const next = cams[i + 1];
+    if (t >= c.to && (!next || t < next.from)) {
+      if (next && next.from - c.to < CAM_LINK) return T;
+      return camLerp(T, CAM_ID, camEase((t - c.to) / CAM_EASE));
+    }
+  }
+  return CAM_ID;
 };
 
 const zoomAmount = (t: number, from: number, to: number) => {
@@ -358,7 +395,23 @@ export const Main: React.FC<MainProps> = ({ project, edl, layout, plan, sfxLib =
           <CanvasBackdrop />
           <div style={{ position: "absolute", left: win.x * width, top: win.y * height, width: ww, height: wh, borderRadius: win.radius, boxShadow: "0 22px 60px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.14)" }} />
           <div style={{ position: "absolute", left: win.x * width, top: win.y * height, width: ww, height: wh, borderRadius: win.radius, overflow: "hidden", background: "#000" }}>
-            <div style={{ position: "absolute", inset: 0, transform: zr ? `scale(${1 + (zr.scale - 1) * za})` : undefined, transformOrigin: zr ? `${zr.x * 100}% ${zr.y * 100}%` : undefined }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                ...(layout.cam?.length && !full && !image && !demo
+                  ? (() => {
+                      const c = camAt(t, layout.cam);
+                      const tx = Math.min(0, Math.max(ww - c.s * ww, ww / 2 - c.s * c.cx * ww));
+                      const ty = Math.min(0, Math.max(wh - c.s * wh, wh / 2 - c.s * c.cy * wh));
+                      return { transform: `translate(${tx}px, ${ty}px) scale(${c.s})`, transformOrigin: "0 0" };
+                    })()
+                  : {
+                      transform: zr ? `scale(${1 + (zr.scale - 1) * za})` : undefined,
+                      transformOrigin: zr ? `${zr.x * 100}% ${zr.y * 100}%` : undefined,
+                    }),
+              }}
+            >
               <OffthreadVideo src={screen} muted style={{ position: "absolute", left: 0, top: -ct * vh, width: ww, height: vh, objectFit: "fill", visibility: image || demo || wclip ? "hidden" : "visible" }} />
               {wclip ? (
                 <Sequence from={Math.round(wclip.from * fps)} durationInFrames={Math.round((wclip.to - wclip.from) * fps)} layout="none">

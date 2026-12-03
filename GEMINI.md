@@ -38,6 +38,7 @@ pipeline/            Python 3.12 (`uv`). `vcut` CLI
   tools/hybrid_render.py   fast 4K final & 720p draft: ffmpeg draws plain frames, Remotion FinalSubset draws graphics,
                            numpy mixes audio (`hybrid_plan.py`, `hybrid_audio.py`); `render_chunks.sh` for faceKeys/phoneRec
   tools/facecard.py        sizes face card & centers face (`out/face_check.png`); `facetrack.py` tracks chair drift
+  tools/screencam.py       action-following screen camera for `layout.window` (`track` -> `plan` -> `sheets` -> `layout.cam`)
   tools/autozoom.py        OCR + cursor-template auto-zoom proposals on pointing phrases ("click on X", "right here")
   tools/ocr_scan.py, ocr_boxes.py, privacy_tracks.py   privacy scan & frame-accurate blur tracks
   tools/screen_sync_check.py   compares every 4 s of `screen_cut.mp4` against true VFR source packets

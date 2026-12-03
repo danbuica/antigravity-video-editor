@@ -20,9 +20,9 @@ The engine is complete, while the **visual style, animations, layout rules, and 
 ## Quickstart (Guided Setup in Antigravity)
 
 1. Open this folder as a workspace in **Antigravity**.
-2. In chat, ask the agent to run the **`setup-editor`** skill:
+2. In chat, invoke the **`/setup-editor`** skill:
    ```text
-   Set up my video editor using the setup-editor skill.
+   /setup-editor
    ```
 3. The `setup-editor` wizard will guide you step by step:
    - Check `ffmpeg`, `uv`, and `Node.js`, test your GPU/video encoders (`vcut setup`), and download + verify the local speech & vision models (`vcut models`).

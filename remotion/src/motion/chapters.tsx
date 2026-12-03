@@ -124,7 +124,7 @@ export const calculateChapterReelMetadata: CalculateMetadataFunction<ChapterReel
       chapters,
       chapterStyle: props.chapterStyle ?? plan.chapterStyle ?? "B",
       chapterSfx: plan.chapterSfx ?? "whoosh_transition",
-      sfxVolume: plan.sfxVolume ?? 0.025,
+      sfxVolume: plan.sfxVolume ?? 0.0155,
       sfxLib,
     },
   };
@@ -135,7 +135,7 @@ export const ChapterReel: React.FC<ChapterReelProps> = ({
   seconds = 2.2,
   chapterStyle = "B",
   chapterSfx = "whoosh_transition",
-  sfxVolume = 0.025,
+  sfxVolume = 0.0155,
   sfxLib = {},
 }) => {
   const { fps } = useVideoConfig();

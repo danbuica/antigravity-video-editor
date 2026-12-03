@@ -134,7 +134,7 @@ Explain clearly that `projects/_assets/music/` and `projects/_assets/sfx/` ship 
    - Check if an audio library MCP server is connected in your available tools (or note the provider they plan to link, such as a licensed music & SFX MCP server).
    - Agree on their preferred sonic vibe:
      - **Music vibe:** e.g., *lo-fi chill beats*, *warm acoustic*, *minimal ambient synth*, *clean electronic pulse* (built into a seamless bed via `assets.py music <project> <track>` and speech-ducked automatically).
-     - **SFX palette:** subtle UI ticks, soft whoosh transitions (`whoosh_transition`), gentle card pops (`pop_soft`) — indexed via `assets.py sfx` (`peak_at` + `trim_db`) and mixed subtly (`sfx_volume: 0.025`).
+     - **SFX palette:** subtle UI ticks, soft whoosh transitions (`whoosh_transition`), gentle card pops (`pop_soft`) — indexed via `assets.py sfx` (`peak_at` + `trim_db`) and mixed subtly (`sfx_volume: 0.0155`).
    - If their audio MCP is already connected right now, offer to search, download a starter set into `projects/_assets/music/` and `projects/_assets/sfx/`, and index them immediately:
      ```bash
      uv run --project pipeline python pipeline/tools/assets.py sfx
@@ -145,9 +145,12 @@ Explain clearly that `projects/_assets/music/` and `projects/_assets/sfx/` ship 
 3. **Option 3 — Voice-Only (`audio_setup.mode = "none"`):**
    - Record `"mode": "none"` in `editor_config.json`. `Final.tsx`, `Short.tsx`, `ShortV2.tsx`, and `hybrid_audio.py` skip missing audio assets cleanly with zero errors.
 
-### B. Vertical Shorts (`1080x1920`) Setup
-1. Ask whether they want vertical shorts cut from **finished long-form videos** (`short_candidates.py` + `ShortV2` / `Short`), **standalone short recordings**, or **both**, and which platforms they publish to (**YouTube Shorts** `"yt"` with related-video arrow `EndCard`, **Instagram Reels / TikTok** `"ig"` with `<CommentCTA>` or clean ending).
-2. Align `PillCaptions` / `EndCard` in `ShortV2.tsx` & `Short.tsx` with their new `theme.ts` font and accent tokens, and render 3 vertical preview stills (`face`, `split`, `full` on `ShortV2`) via `stills.mjs` (`10:s_face 50:s_split 100:s_full`) to confirm framing.
+### B. Vertical Shorts (`1080x1920`) Setup (Now or Skip for Later)
+1. Ask whether they want to **configure Vertical Shorts now** or **skip Shorts for later** (they can configure Shorts anytime later by running `/shorts` on a finished video!).
+2. **If configuring Shorts now:**
+   - Ask whether they cut shorts from **finished long-form videos** (`short_candidates.py` + `ShortV2` / `Short`), **standalone short recordings**, or **both**, and which platforms they publish to (**YouTube Shorts** `"yt"` with related-video arrow `EndCard`, **Instagram Reels / TikTok** `"ig"` with `<CommentCTA>` or clean ending).
+   - Align `PillCaptions` / `EndCard` in `ShortV2.tsx` & `Short.tsx` with their new `theme.ts` font and accent tokens, and render 3 vertical preview stills (`face`, `split`, `full` on `ShortV2`) via `stills.mjs` (`10:s_face 50:s_split 100:s_full`) to confirm framing.
+   *(If they choose to skip Shorts for now, leave `"configured": false` under `shorts_defaults` in `editor_config.json` so `/shorts` knows to offer 2–3 style preview stills the first time they run it!)*
 
 ---
 
@@ -161,7 +164,7 @@ Once the user approves everything:
    - `"pause_settings"`: `{ "sentence_gap_to", "comma_gap_to", "flow_gap_to", "topic_gap_to", "pause_edge_db" }`
    - `"privacy_patterns"`: `{ "emails": true, "api_keys": true, "custom_regexes": [...] }`
    - `"layout_defaults"`: `{ "mode": "window" | "classic" | "full", "punch_in": 1.08, "card_edge": false }`
-   - `"audio_setup"`: `{ "mode": "mcp" | "local" | "none", "mcp_provider": "...", "sfx_volume": 0.025, "music_gain_db": -6.0 }`
+   - `"audio_setup"`: `{ "mode": "mcp" | "local" | "none", "mcp_provider": "...", "sfx_volume": 0.0155, "music_gain_db": -6.0 }`
    - `"shorts_defaults"`: `{ "engine": "ShortV2", "platforms": [...], "default_end_card": "Full video", "sfx_volume": 0.05 }`
    - `"description_defaults"`: `{ "primary_cta": "...", "links": [...] }`
 2. **Update `CUSTOMIZE` sections across project instructions & skills:**

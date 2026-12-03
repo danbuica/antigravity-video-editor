@@ -43,6 +43,8 @@ full_ranges = layout.get("full", []) + [
     if it.get("fullscreen") or str(it.get("type", "")).startswith("scene-")
 ]
 others = [layout.get(k, []) for k in ("images", "demos", "zooms", "blurs", "brolls", "windowClips")]
+# Screen-camera shots (`layout.cam`): camera eases back out after `to` (and holds/pans between linked shots)
+others.append([{"from": c["from"], "to": c["to"] + 1.7} for c in layout.get("cam", [])])
 phones = layout.get("phones", [])
 
 
@@ -50,7 +52,7 @@ def cut_fancy(f: int) -> str | None:
     t = f / fps
     if any(t >= r["from"] and t < r["to"] for r in full_ranges):
         return "full"
-    for kind, rs in zip(("image", "demo", "zoom", "blur", "broll", "windowclip"), others):
+    for kind, rs in zip(("image", "demo", "zoom", "blur", "broll", "windowclip", "cam"), others):
         if any(t >= r["from"] and t < r["to"] for r in rs):
             return kind
     if any(t >= p["from"] - 1 and t < p["to"] + 1 for p in phones):

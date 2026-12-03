@@ -143,7 +143,7 @@ class Plan:
              sfx_volume: float | None = None) -> tuple[dict, dict]:
         cfg = load_editor_config()
         audio_cfg = cfg.get("audio_setup") or {}
-        sfx_vol = sfx_volume if sfx_volume is not None else float(audio_cfg.get("sfx_volume", 0.025))
+        sfx_vol = sfx_volume if sfx_volume is not None else float(audio_cfg.get("sfx_volume", 0.0155))
 
         its = sorted(self.items, key=lambda it: self._resolve_t(it["from"]))
         for a, b in zip(its, its[1:]):

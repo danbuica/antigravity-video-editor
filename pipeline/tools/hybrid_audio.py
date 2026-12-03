@@ -114,7 +114,7 @@ def main() -> None:
     # 2. Chapter card SFX (only if present in sfx library)
     card_sfx_name = plan.get("chapterSfx", "whoosh_transition")
     if len(segs) > 1 and card_sfx_name in lib and (root / lib[card_sfx_name]["file"]).exists():
-        sfx_base = plan.get("sfxVolume", 0.025)
+        sfx_base = plan.get("sfxVolume", 0.0155)
         wh_full = decode(root / lib[card_sfx_name]["file"])
         offset_samp = min(jsround(0.6 * fps) * spf, max(0, len(wh_full) - card_frames * spf))
         wh = wh_full[offset_samp:][: card_frames * spf]
@@ -123,7 +123,7 @@ def main() -> None:
             out[c0: c0 + len(wh)] += wh * sfx_base * 0.9
 
     # 3. Item SFX events (only sounds present in library.json)
-    base = plan.get("sfxVolume", 0.025)
+    base = plan.get("sfxVolume", 0.0155)
     cache: dict[str, np.ndarray] = {}
     for it in plan.get("items", []):
         for ev in it.get("sfx", []):

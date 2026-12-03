@@ -50,13 +50,20 @@ def export(project: Project, src: Path | None = None, dest_dir: Path | None = No
             raise SystemExit(f"Exported {dst} does not play back at the same length as {f}.")
         print(f"[export] {f.name} -> {dst} ({f.stat().st_size / 1e9:.2f} GB)")
         done.append(dst)
-    save_json(project.out / "export.json", {"video": str(done[0]), "size": src.stat().st_size, "files": [str(d) for d in done]})
+    rec = project.out / "export.json"
+    if src.suffix.lower() in (".mp4", ".mov") or not rec.exists():
+        save_json(rec, {"video": str(done[0]), "size": src.stat().st_size, "files": [str(d) for d in done]})
+    else:
+        # Exporting metadata/descriptions later must not overwrite the verified video entry checked by `vcut clean`
+        old = load_json(rec)
+        save_json(rec, {**old, "files": old.get("files", []) + [str(d) for d in done]})
     return done
 
 
 def _frames_dir(project: Project, p: Path) -> Path | None:
+    """Raw `*_frames` directories or hybrid Remotion frame caches (`out/hybrid*/frames`)."""
     for parent in p.relative_to(project.dir).parents:
-        if parent.name.endswith("_frames"):
+        if parent.name.endswith("_frames") or (parent.name == "frames" and parent.parent.name.startswith("hybrid")):
             return project.dir / parent
     return None
 

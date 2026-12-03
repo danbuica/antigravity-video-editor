@@ -12,10 +12,13 @@ Build crisp `1080x1920` vertical shorts in two ways:
 ---
 
 ## CUSTOMIZE: Vertical Shorts Defaults
-*(Populated automatically by `setup-editor` — consult `editor_config.json -> shorts_defaults`)*
+*(Populated automatically by `setup-editor` or first-time `/shorts` style pick — consult `editor_config.json -> shorts_defaults`)*
 - **Preferred engine:** `ShortV2` (fast `full` / `split` / `face` layout switching) or `Short` (quick JSON 2-panel crop)
 - **Platforms:** `"yt"` (YouTube Shorts with `"Full video"` bottom-left arrow `EndCard`) and/or `"ig"` (Instagram Reels / TikTok with `<CommentCTA>` or clean ending, no arrow)
 - **Audio:** `-14 LUFS` mastered voice + optional speech-ducked music/SFX (`sfx_volume: 0.05`) from `projects/_assets/`
+
+> **First-time Shorts style preview (if Shorts were skipped during `/setup-editor` or the user asks for style options):**
+> After proposing the best candidate moments (Step 1), render **2–3 distinct vertical style options** (varying layout split/framing and caption treatment — e.g., Option A: `ShortV2` 50/50 split + bold pill captions on seam; Option B: `ShortV2` full-bleed proof + lower-third minimal badge captions; Option C: `Short` square `1080x1080` top + stroked active-word captions) as real PNG stills via `remotion/stills.mjs`, copy them to `<Artifact Directory Path>/` to show inline in a carousel **before** building the full short, and save the user's chosen style into `ShortV2.tsx` / `editor_config.json`!
 
 ---
 
